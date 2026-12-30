@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sandfill Residence model</title>
+<meta name="description" content="Walk through Sandfill Residence in 3D: two floors of rooms and suites in Lekki, Lagos.">
+<meta property="og:title" content="Sandfill Residence, 3D model"><meta property="og:description" content="Turn the building around, lift off the roof and step inside any room.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#241c17;--paper:#f3ede2;--teak:#8a4f2b;--line:#d8cdbb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:#cfdde4;color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#v{position:fixed;inset:0;touch-action:none;outline:none}
+canvas{display:block}
+header{position:fixed;left:max(20px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));pointer-events:none;background:var(--paper);padding:12px 16px 13px;border-radius:10px;box-shadow:0 4px 22px #0002}
+h1{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+header p{margin:5px 0 0;font-size:14px;max-width:30ch}
+button,select{font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;min-height:44px;padding:0 16px;cursor:pointer;border-radius:8px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--teak);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#top{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:flex;gap:8px;box-shadow:0 2px 14px #0002;border-radius:8px}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
+.g{display:flex;background:var(--paper);border-radius:10px;padding:4px;box-shadow:0 4px 22px #0003;max-width:100%;overflow-x:auto}
+.g button{background:none;white-space:nowrap}.g button[aria-pressed=true]{background:var(--ink)}
+#sub button{font-weight:500}
+select{font-size:16px;padding-right:12px;background:var(--paper)}
+#pad{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:96px;display:grid;grid-template-columns:repeat(3,48px);gap:5px}
+#pad button{padding:0;height:48px;font-size:20px;background:#f3ede2d9}
+#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1;grid-row:2}#pad button:nth-child(3){grid-row:2}#pad button:nth-child(4){grid-row:2}
+#tag{position:fixed;transform:translate(-50%,-100%);background:var(--ink);color:var(--paper);font-size:14px;line-height:1.2;padding:7px 11px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px #0004}
+#tag b{font-weight:600}
+#tag.tap{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 14px;font-size:15px;border-radius:10px}
+.kb:not(:focus){position:absolute;opacity:0;pointer-events:none;width:1px;min-height:0;height:1px;padding:0}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:var(--paper);gap:12px;text-align:center;padding:24px;transition:opacity .5s}
+#load h2{margin:0;font-size:40px;line-height:1.05}
+#pb{height:6px;width:min(320px,80vw);background:var(--line);border-radius:3px;overflow:hidden;margin:auto}#pb i{display:block;height:100%;width:0;background:var(--teak)}
+[hidden]{display:none!important}
+@media(max-width:640px){#pad{bottom:150px}header p{display:none}.floor #hint{display:block;font-size:13px;margin-top:3px}button{padding:0 12px;font-size:14px}header{padding:9px 12px}h1{font-size:17px;max-width:9ch}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style></head><body>
+<div id="v" tabindex="0" aria-label="3D model. Drag to turn, scroll or pinch to zoom."></div>
+<header><h1>Sandfill Residence</h1><p id="hint">Drag to turn, scroll or pinch to zoom.</p><p>Draft for review. Finishes are proposals.</p></header>
+<div id="top"><button id="exit" hidden>Leave room</button><button id="light" aria-pressed="false">Evening</button></div>
+<div id="tag" role="status" hidden></div>
+<div id="pad" hidden><button data-k="f" aria-label="Forward">↑</button><button data-k="l" aria-label="Turn left">←</button><button data-k="b" aria-label="Back">↓</button><button data-k="r" aria-label="Turn right">→</button></div>
+<div id="bar"><div class="g" id="sub"></div><select id="room" hidden aria-label="Go to a room"></select>
+<div class="g" id="tabs"><button data-m="outside">Outside</button><button data-m="first-floor">First floor</button><button data-m="ground-floor">Ground floor</button></div></div>
+<div id="load"><h2>Sandfill Residence</h2><p id="pt">Loading the building</p><div id="pb"><i></i></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script></body></html>
