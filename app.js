@@ -38,7 +38,7 @@ const glow=[],panes=[],cut=new T.Plane(new T.Vector3(0,-1,0),99);let planted;
 
 /* loading, with the bytes counted */
 const files={ground: 4307146, first: 4626538, outside: 6740574},got={};
-self.createImageBitmap=undefined;   // load the pictures inside the models as plain images
+self.createImageBitmap=undefined;   // load the pictures inside the models as plain images, which the page's rules allow
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 async function get(k){
   const r=await fetch(k+'.json');if(!r.ok)throw Error(k+' '+r.status);
@@ -76,7 +76,7 @@ function plants(ins){
 }
 
 /* views */
-const views={outside:[['Front',[-5.6,-19.5,2.2],[11,-1,3.2]],['Entrance',[17.6,-15,2.2],[16.2,0,2.6]],['Road corner',[37.6,-19,3],[15,1,3.6]],['Back',[30,18,2.6],[8,6,3.4]],['Above',[44,-33,25],[8,1,2]]],
+const views={outside:[['Front',[-5.6,-19.5,2.2],[11,-1,3.2]],['Entrance',[17.6,-15,2.2],[16.2,0,2.6]],['Corner',[33.4,-25,3.6],[15.5,-1,3.4]],['Gate',[35.2,-15.6,2.1],[17.5,-6.6,2.6]],['Back',[30,18,2.6],[8,6,3.4]],['Above',[41,-37,26],[12.5,-3.5,.5]]],
  'first-floor':[['Whole floor',[11,-9.5,27],[11,2.6,3.3]],['Lounge end',[25.5,-8,15],[17,2.4,3.3]],['Lagoon end',[-5.5,-8,16],[4,3.4,3.3]]],
  'ground-floor':[['Whole floor',[11.8,-8.5,23.5],[11.8,2.5,0]],['Reception',[17.5,-5,9],[17,2.2,0]],['Lagoon end',[-4,-6,13],[4.5,3.6,0]]]};
 let fly=null;
